@@ -125,7 +125,9 @@ test( 'the signed-off packet-only presentation is integral on load', () => {
         /matureGrowth\s*=\s*growthCycle\.sample\(\s*Number\.MAX_SAFE_INTEGER/ );
     assert.match( mainSource, /let unfoldingActive\s*=\s*false/ );
     assert.match( mainSource,
-        /setCameraView\(\s*cameraViews\.presentation\s*\)/ );
+        /resize\(\);\s*setCameraView\(\s*cameraViews\.silhouette\s*\)\s*;\s*renderer\.setAnimationLoop/ );
+    assert.doesNotMatch( mainSource,
+        /resize\(\);\s*setCameraView\(\s*cameraViews\.presentation\s*\)/ );
     assert.match( htmlSource,
         /id="packet-frequency"[^>]*max="11\.00"[^>]*value="4\.00"/ );
     assert.match( htmlSource,

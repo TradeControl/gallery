@@ -41,34 +41,6 @@ canvas {
   transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
 }
 
-body.controls-collapsed .controls {
-  visibility: hidden;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateX(calc(-100% - 1.5rem));
-}
-
-#controls-toggle {
-  position: fixed;
-  top: 50%;
-  left: calc(min(19.5rem, calc(100vw - 2rem)) + 1rem);
-  z-index: 2;
-  width: 1.75rem;
-  height: 3.5rem;
-  padding: 0;
-  color: #d8d6dc;
-  background: rgb(9 10 17 / 88%);
-  border: 1px solid rgb(142 129 181 / 28%);
-  border-left: 0;
-  border-radius: 0 0.35rem 0.35rem 0;
-  transform: translateY(-50%);
-  transition: left 180ms ease;
-}
-
-body.controls-collapsed #controls-toggle {
-  left: 0;
-}
-
 header {
   margin-bottom: 0.55rem;
 }
@@ -223,9 +195,5 @@ button.active {
 @media (max-width: 42rem) {
   .controls {
     width: min(18rem, calc(100vw - 2rem));
-  }
-
-  #controls-toggle {
-    left: calc(min(18rem, calc(100vw - 2rem)) + 1rem);
   }
 }

@@ -6,6 +6,9 @@ import {
     createSluiceGateLayer,
     sluiceGateDefaults
 } from '../../../lib/casting-pit/index.js';
+import { bindStudyControls } from '../../../lib/study-controls.js';
+
+bindStudyControls( document.querySelector( '.controls' ) );
 
 const parameters = { ...sluiceGateDefaults };
 const world = createCastingPitWorld( document.querySelector( '#scene' ), { background: 0x050607 } );

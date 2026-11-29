@@ -11,6 +11,9 @@ import {
     representativeHierarchy,
     unfoldingHierarchy
 } from '../../lib/tree/index.js';
+import { bindStudyControls } from '../../lib/study-controls.js';
+
+bindStudyControls( document.querySelector( '.controls' ) );
 
 const sceneElement = document.querySelector( '#scene' );
 const scene = new THREE.Scene();
@@ -588,5 +591,5 @@ function animate( now )
 
 window.addEventListener( 'resize', resize );
 resize();
-setCameraView( cameraViews.presentation );
+setCameraView( cameraViews.silhouette );
 renderer.setAnimationLoop( animate );

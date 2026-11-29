@@ -6,10 +6,11 @@ import {
     superstrateFieldViews,
     superstrateRanges
 } from '../../lib/superstrate/index.js';
+import { bindStudyControls } from '../../lib/study-controls.js';
+
+bindStudyControls( document.querySelector( '.controls' ) );
 
 const sceneElement = document.querySelector( '#scene' );
-const controlsPanel = document.querySelector( '#superstrate-controls' );
-const controlsToggle = document.querySelector( '#controls-toggle' );
 const scene = new THREE.Scene();
 scene.background = new THREE.Color( 0x000103 );
 
@@ -133,25 +134,6 @@ document.querySelectorAll( '[data-field-view]' ).forEach( ( button ) => {
     ) );
 } );
 
-function setControlsCollapsed( collapsed )
-{
-    document.body.classList.toggle( 'controls-collapsed', collapsed );
-    controlsPanel.inert = collapsed;
-    controlsPanel.setAttribute( 'aria-hidden', collapsed ? 'true' : 'false' );
-    controlsToggle.setAttribute( 'aria-expanded', collapsed ? 'false' : 'true' );
-    controlsToggle.setAttribute(
-        'aria-label',
-        collapsed ? 'Show controls' : 'Hide controls'
-    );
-    controlsToggle.textContent = collapsed ? '›' : '‹';
-}
-
-controlsToggle.addEventListener( 'click', () => {
-    setControlsCollapsed( !document.body.classList.contains(
-        'controls-collapsed'
-    ) );
-} );
-
 document.querySelector( '#reset' ).addEventListener( 'click', () => {
     superstrate.reset();
     for ( const [ id, descriptor ] of Object.entries( controlDescriptors ) )
@@ -199,7 +181,6 @@ window.addEventListener( 'pagehide', () => {
     renderer.dispose();
 }, { once: true } );
 
-setControlsCollapsed( false );
 if ( Object.keys( superstrateFieldViews ).length !== 6 )
 {
     throw new Error( 'The superstrate field-view contract is incomplete.' );

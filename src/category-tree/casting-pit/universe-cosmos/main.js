@@ -8,6 +8,9 @@ import {
     createSluiceGateLayer,
     sluiceGateDefaults
 } from '../../../lib/casting-pit/index.js';
+import { bindStudyControls } from '../../../lib/study-controls.js';
+
+bindStudyControls( document.querySelector( '.controls' ) );
 
 const parameters = {
     ...cosmicCircuitryDefaults,

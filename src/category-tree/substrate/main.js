@@ -5,6 +5,9 @@ import {
     energeticSeaDefaults,
     energeticSeaRanges
 } from '../../lib/substrate/index.js';
+import { bindStudyControls } from '../../lib/study-controls.js';
+
+bindStudyControls( document.querySelector( '.controls' ) );
 
 const sceneElement = document.querySelector( '#scene' );
 const scene = new THREE.Scene();
